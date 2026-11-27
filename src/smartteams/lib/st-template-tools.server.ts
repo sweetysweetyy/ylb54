@@ -1,3 +1,4 @@
+import type { Discovery, Analysis } from "@/kooky/lib/kooky-ai.server";
 import { z } from "zod";
 import type { Ctx } from "@/lib/assistant-apps.server";
 import type { ProfessionalConfig } from "./autonomy";
@@ -16,7 +17,7 @@ export async function runTemplateTool(ctx: Ctx, config: ProfessionalConfig, name
   if (name === "sttemplates__sourcer") {
     if (meta.id !== "prospection-b2b") throw new Error("Sourcing non autorisé.");
     const { resolveAppAiModel } = await import("@/lib/ai-models.server");
-    const { kookyCall, parseJson, discoverySchema, DISCOVERY_INSTRUCTIONS, analysisSchema, ANALYSIS_INSTRUCTIONS, type Discovery, type Analysis } = await import("@/kooky/lib/kooky-ai.server");
+    const { kookyCall, parseJson, discoverySchema, DISCOVERY_INSTRUCTIONS, analysisSchema, ANALYSIS_INSTRUCTIONS } = await import("@/kooky/lib/kooky-ai.server");
     const apiKey = process.env["LOVABLE_API_KEY"]; if (!apiKey) throw new Error("Lovable AI n'est pas configuré.");
     const model = await resolveAppAiModel(ctx.db, ctx.userId, "kooky");
     const known = await ctx.db.from("ky_leads").select("company_name").eq("user_id", ctx.userId).limit(150); check(known.error);
