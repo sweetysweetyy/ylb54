@@ -1,0 +1,83 @@
+{
+  "source": "github",
+  "repository": "https://github.com/sweetysweetyy/ylb46",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "github:sweetysweetyy/ylb46",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Imported verbatim (319 routes, 723 client chunks bundled, build OK)."
+    },
+    {
+      "capability": "schema",
+      "source": "supabase/migrations + supabase/manual + drizzle/schema.ts",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "User connects their external Supabase project via Project Settings -> General -> External Supabase -> Connect so existing schema and tables are linked."
+    },
+    {
+      "capability": "records",
+      "source": "external_supabase",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Existing records live in the user's external Supabase project once linked."
+    },
+    {
+      "capability": "auth_identities",
+      "source": "supabase_auth",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Served directly by the user's external Supabase project once linked."
+    },
+    {
+      "capability": "authorization",
+      "source": "supabase_rls + requireSupabaseAuth",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Enforced by Supabase RLS and auth-middleware once external Supabase is linked."
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "supabase_storage",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Served from the user's external Supabase storage buckets once linked."
+    },
+    {
+      "capability": "external_providers_ai",
+      "source": "lovable_ai_gateway",
+      "outcome": "preserve",
+      "status": "ready",
+      "next_action": "LOVABLE_API_KEY is provisioned on this project and all AI routes use Lovable AI Gateway."
+    },
+    {
+      "capability": "external_providers_other",
+      "source": "google_oauth + mailgun + linkedin + odoo",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Optional project secrets (LINKEDIN_API_KEY, GOOGLE_TOKEN_ENCRYPTION_KEY, etc.) can be added by the user in Project Settings -> Secrets if used."
+    },
+    {
+      "capability": "public_endpoints_and_webhooks",
+      "source": "src/routes/api/public/*",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "All public API routes, OAuth callbacks, and cron/webhook endpoints imported verbatim."
+    },
+    {
+      "capability": "secrets",
+      "source": "LOVABLE_API_KEY + SUPABASE_*",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "LOVABLE_API_KEY is active; SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, and SUPABASE_SERVICE_ROLE_KEY are injected when the user links External Supabase."
+    },
+    {
+      "capability": "verification",
+      "source": "build",
+      "outcome": "verify_build",
+      "status": "verified",
+      "next_action": "Build verified OK in /tmp/observability/build-errors.log; end-to-end app testing skipped per user request."
+    }
+  ]
+}
