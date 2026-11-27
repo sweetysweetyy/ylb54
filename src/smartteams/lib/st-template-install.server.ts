@@ -41,7 +41,7 @@ export async function installTemplate(db: SupabaseClient<Database>, userId: stri
   if (!teamResult.data) check((await db.from("st_teams").upsert({ id: teamId, user_id: userId, name: t.team.name, department: t.team.department, mission: t.description }, { onConflict: "id", ignoreDuplicates: true })).error);
   const agentIds = await Promise.all(t.agents.map((_, i) => installationUuid(`${userId}:${input.installationId}:agent:${i}`)));
   const config = templateConfiguration({ ...input, values }, agentIds);
-  const model = await resolveAppAiModel(db, userId, "smartteams");
+  const model = await resolveAppAiModel(db, userId, "tep");
   const count = await db.from("st_agents").select("id", { count: "exact", head: true }).eq("user_id", userId).eq("department", t.team.department);
   check(count.error);
   const base = count.count ?? 0;
