@@ -34,3 +34,4 @@ use the editor.
 - Mount incoming Sendy mail alerts once at the root with account-scoped Realtime, deduplicated polling fallback and gesture-unlocked native Web Audio, so alerts survive cross-app navigation without dependencies or old-mail replay.
 - Mackenzy templates use a versioned code catalogue and a deterministic native runner; store configuration in existing trigger config, not generated prompts, so installation needs no schema changes and AI cannot choose tools.
 - Template schedules are computed in the installation timezone; durable compare-and-swap state leases and per-action pending markers prevent concurrent or uncertain writes from replaying.
+- Smart Teams template tools (`sttemplates__*`) join autonomyCatalog and are dispatched in the runner via runTemplateTool, because installTemplate validates actions against that catalogue.

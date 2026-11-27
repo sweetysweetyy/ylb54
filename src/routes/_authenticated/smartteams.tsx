@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import {
   ChevronLeft,
   ChevronRight,
+  Library,
   LogOut,
   Loader2,
   PlugZap,
@@ -24,6 +25,7 @@ import { AgentNote } from "@/smartteams/components/AgentNote";
 import { AgentPanel } from "@/smartteams/components/AgentPanel";
 import { MissionPanel } from "@/smartteams/components/MissionPanel";
 import { OdooPanel } from "@/smartteams/components/OdooPanel";
+import { SmartTeamsTemplateDialog } from "@/smartteams/components/SmartTeamsTemplateDialog";
 import { DEPARTMENTS, DEPARTMENT_MAP } from "@/smartteams/lib/agent-config";
 import { suggestTeam } from "@/smartteams/lib/ai.functions";
 import {
@@ -84,6 +86,7 @@ function BoardPage() {
   const [busy, setBusy] = useState(false);
   const [smartFocus, setSmartFocus] = useState("");
   const [odooOpen, setOdooOpen] = useState(false);
+  const [templatesOpen, setTemplatesOpen] = useState(false);
   const [newDept, setNewDept] = useState("");
   const [customDepts, setCustomDepts] = useState<CustomDepartment[]>([]);
   const [odooState, setOdooState] = useState<OdooState>({
@@ -268,6 +271,15 @@ function BoardPage() {
   return (
     <div className="st-theme flex h-screen w-full overflow-hidden bg-background">
       <Toaster theme="dark" />
+      <SmartTeamsTemplateDialog
+        open={templatesOpen}
+        onOpenChange={setTemplatesOpen}
+        onInstalled={(dept, id) => {
+          setDepartment(dept);
+          setTeamId(id);
+          void refresh();
+        }}
+      />
       <SmartTeamsFiles />
       <aside
         className={cn(
@@ -418,6 +430,14 @@ function BoardPage() {
             <div className="mt-auto space-y-2">
               <div className="st-holo-card space-y-2 p-3">
               <p className="st-holo-text text-xs font-semibold uppercase tracking-wide">Studio IA</p>
+              <Button
+                variant="outline"
+                className="w-full flex items-center justify-center gap-2 border-primary/30 hover:bg-primary/10"
+                onClick={() => setTemplatesOpen(true)}
+              >
+                <Library className="size-4" />
+                Bibliothèque de Modèles
+              </Button>
               <Button
                 variant={odooState.connected ? "secondary" : "outline"}
                 className="w-full"

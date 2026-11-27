@@ -5,7 +5,11 @@ import type { OdooCreds, OdooTool } from "./odoo.server";
 /** Full Smart Teams action catalogue built from the shared lab registry. */
 export async function autonomyCatalog(): Promise<ActionOption[]> {
   const { buildLabAgentTools, LAB_AUTOMATION_APPS } = await import("@/lib/assistant-apps.server");
-  return buildLabAgentTools(LAB_AUTOMATION_APPS).map((t) => ({ name: t.name, app: t.app, action: t.action, description: t.description, kind: actionKind(t.name) }));
+  const { templateTools } = await import("./st-template-tools.server");
+  return [
+    ...buildLabAgentTools(LAB_AUTOMATION_APPS).map((t) => ({ name: t.name, app: t.app, action: t.action, description: t.description, kind: actionKind(t.name) })),
+    ...templateTools.map((t) => ({ name: t.name, app: t.app, action: t.action, description: t.description, kind: t.kind })),
+  ];
 }
 
 /** Restrict Odoo write/action tools to authorized models and autonomy level. */
@@ -163,7 +167,10 @@ Format de sortie : ${eff.output_format}.${odooContext ? "\nDes données réelles
   const userContent = `Routine : ${routine.title}\n\n${routine.instructions}${memoryContext ? `\n\n## Mémoire des exécutions précédentes\n${memoryContext}` : ""}${odooContext ? `\n\n## Données Odoo actuelles\n${odooContext}` : ""}${teamContext ? `\n\n${teamContext}` : ""}`;
   const messages = [{ role: "system" as const, content: system }, { role: "user" as const, content: userContent }];
 
+  const { templateTools, runTemplateTool } = await import("./st-template-tools.server");
+  const tplTools = templateTools.filter((t) => eff.allowed_actions.includes(t.name));
   const aiTools = [
+    ...tplTools.map((t) => ({ name: t.name, description: t.description, parameters: t.parameters })),
     ...tools.map((t) => ({ name: t.name, description: t.description, parameters: t.parameters })),
     ...(odooCreds ? [{
       name: "odoo_search",
@@ -187,6 +194,19 @@ Format de sortie : ${eff.output_format}.${odooContext ? "\nDes données réelles
       const { odooSearch, runOdooTool } = odooCreds ? await import("./odoo.server") : { odooSearch: null, runOdooTool: null };
       const out = await chatWithTools(agent.model, messages, aiTools, async (name, args) => {
         if (actions.filter((a) => a.status !== "refused").length >= eff.max_actions) { actions.push({ name, status: "quota" }); return "REFUSÉ : quota d'actions atteint."; }
+
+        if (name.startsWith("sttemplates__")) {
+          if (!tplTools.some((t) => t.name === name)) { actions.push({ name, status: "refused" }); return "REFUSÉ : action non autorisée."; }
+          try {
+            const result = await runTemplateTool({ db, userId }, eff, name, args);
+            actions.push({ name, status: "done", result });
+            return JSON.stringify(result ?? { ok: true }).slice(0, 1500);
+          } catch (err) {
+            const msg = err instanceof Error ? err.message : "Erreur du modèle";
+            actions.push({ name, status: "error", result: msg });
+            return `ERREUR : ${msg}`;
+          }
+        }
 
         const tool = tools.find((t) => t.name === name);
         if (tool) {
