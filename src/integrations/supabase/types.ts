@@ -13551,6 +13551,131 @@ export type Database = {
         }
         Relationships: []
       }
+      yx_brand_kits: {
+        Row: {
+          colors: Json
+          created_at: string
+          fonts: Json
+          id: string
+          is_default: boolean
+          logo_url: string | null
+          name: string
+          tone: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          colors?: Json
+          created_at?: string
+          fonts?: Json
+          id?: string
+          is_default?: boolean
+          logo_url?: string | null
+          name?: string
+          tone?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          colors?: Json
+          created_at?: string
+          fonts?: Json
+          id?: string
+          is_default?: boolean
+          logo_url?: string | null
+          name?: string
+          tone?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      yx_community_assets: {
+        Row: {
+          created_at: string
+          element_data: Json
+          id: string
+          preview_url: string
+          prompt: string
+          tags: string[] | null
+          type: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          element_data?: Json
+          id?: string
+          preview_url: string
+          prompt: string
+          tags?: string[] | null
+          type: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          element_data?: Json
+          id?: string
+          preview_url?: string
+          prompt?: string
+          tags?: string[] | null
+          type?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      yx_designs: {
+        Row: {
+          background: string
+          created_at: string
+          elements: Json
+          format_label: string | null
+          height: number
+          id: string
+          name: string
+          pages: Json | null
+          parent_design_id: string | null
+          updated_at: string
+          user_id: string
+          width: number
+        }
+        Insert: {
+          background?: string
+          created_at?: string
+          elements?: Json
+          format_label?: string | null
+          height?: number
+          id?: string
+          name?: string
+          pages?: Json | null
+          parent_design_id?: string | null
+          updated_at?: string
+          user_id: string
+          width?: number
+        }
+        Update: {
+          background?: string
+          created_at?: string
+          elements?: Json
+          format_label?: string | null
+          height?: number
+          id?: string
+          name?: string
+          pages?: Json | null
+          parent_design_id?: string | null
+          updated_at?: string
+          user_id?: string
+          width?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "yx_designs_parent_design_id_fkey"
+            columns: ["parent_design_id"]
+            isOneToOne: false
+            referencedRelation: "yx_designs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       gmail_connection_status: {
