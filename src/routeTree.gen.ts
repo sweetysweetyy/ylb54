@@ -54,6 +54,7 @@ import { Route as AuthenticatedSkytaskRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedSkyventeRouteImport } from './routes/_authenticated/skyvente'
 import { Route as AuthenticatedSmartteamsRouteImport } from './routes/_authenticated/smartteams'
 import { Route as AuthenticatedStudioproduitRouteRouteImport } from './routes/_authenticated/studioproduit/route'
+import { Route as AuthenticatedYxelRouteRouteImport } from './routes/_authenticated/yxel/route'
 import { Route as ApiAnalyzeRouteImport } from './routes/api/analyze'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiChytectEditImageRouteImport } from './routes/api/chytect-edit-image'
@@ -254,6 +255,8 @@ import { Route as AuthenticatedSkyventeSettingsRouteImport } from './routes/_aut
 import { Route as AuthenticatedStudioproduitIndexRouteImport } from './routes/_authenticated/studioproduit/index'
 import { Route as AuthenticatedStudioproduitShootIdRouteImport } from './routes/_authenticated/studioproduit/$shootId'
 import { Route as AuthenticatedStudioproduitDashboardRouteImport } from './routes/_authenticated/studioproduit/dashboard'
+import { Route as AuthenticatedYxelIndexRouteImport } from './routes/_authenticated/yxel/index'
+import { Route as AuthenticatedYxelDashboardRouteImport } from './routes/_authenticated/yxel/dashboard'
 import { Route as ApiGoogleCallbackRouteImport } from './routes/api/google/callback'
 import { Route as ApiPublicGoogleChatRouteImport } from './routes/api/public/google-chat'
 import { Route as SkydocDocIdRouteImport } from './routes/skydoc.doc.$id'
@@ -305,6 +308,7 @@ import { Route as AuthenticatedSkyachatDocumentsNewRouteImport } from './routes/
 import { Route as AuthenticatedSkyventeDocumentsIndexRouteImport } from './routes/_authenticated/skyvente.documents.index'
 import { Route as AuthenticatedSkyventeDocumentsIdRouteImport } from './routes/_authenticated/skyvente.documents.$id'
 import { Route as AuthenticatedSkyventeDocumentsNewRouteImport } from './routes/_authenticated/skyvente.documents.new'
+import { Route as AuthenticatedYxelDesignIdRouteImport } from './routes/_authenticated/yxel/design.$id'
 import { Route as ApiPublicAgentwebskyGoogleCallbackRouteImport } from './routes/api/public/agentwebsky-google/callback'
 import { Route as ApiPublicAgentwebskyHooksAgentRouteImport } from './routes/api/public/agentwebsky-hooks/agent'
 import { Route as ApiPublicCmlHooksCrawlTrendsRouteImport } from './routes/api/public/cml-hooks/crawl-trends'
@@ -574,6 +578,11 @@ const AuthenticatedStudioproduitRouteRoute =
     path: '/studioproduit',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedYxelRouteRoute = AuthenticatedYxelRouteRouteImport.update({
+  id: '/yxel',
+  path: '/yxel',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ApiAnalyzeRoute = ApiAnalyzeRouteImport.update({
   id: '/api/analyze',
   path: '/api/analyze',
@@ -1724,6 +1733,17 @@ const AuthenticatedStudioproduitDashboardRoute =
     path: '/dashboard',
     getParentRoute: () => AuthenticatedStudioproduitRouteRoute,
   } as any)
+const AuthenticatedYxelIndexRoute = AuthenticatedYxelIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedYxelRouteRoute,
+} as any)
+const AuthenticatedYxelDashboardRoute =
+  AuthenticatedYxelDashboardRouteImport.update({
+    id: '/dashboard',
+    path: '/dashboard',
+    getParentRoute: () => AuthenticatedYxelRouteRoute,
+  } as any)
 const ApiGoogleCallbackRoute = ApiGoogleCallbackRouteImport.update({
   id: '/api/google/callback',
   path: '/api/google/callback',
@@ -2018,6 +2038,12 @@ const AuthenticatedSkyventeDocumentsNewRoute =
     path: '/documents/new',
     getParentRoute: () => AuthenticatedSkyventeRoute,
   } as any)
+const AuthenticatedYxelDesignIdRoute =
+  AuthenticatedYxelDesignIdRouteImport.update({
+    id: '/design/$id',
+    path: '/design/$id',
+    getParentRoute: () => AuthenticatedYxelRouteRoute,
+  } as any)
 const ApiPublicAgentwebskyGoogleCallbackRoute =
   ApiPublicAgentwebskyGoogleCallbackRouteImport.update({
     id: '/api/public/agentwebsky-google/callback',
@@ -2192,6 +2218,7 @@ export interface FileRoutesByFullPath {
   '/skycomptable': typeof AuthenticatedSkycomptableRouteRouteWithChildren
   '/skytalky': typeof AuthenticatedSkytalkyRouteRouteWithChildren
   '/studioproduit': typeof AuthenticatedStudioproduitRouteRouteWithChildren
+  '/yxel': typeof AuthenticatedYxelRouteRouteWithChildren
   '/angelo': typeof AuthenticatedAngeloRouteWithChildren
   '/apps': typeof AuthenticatedAppsRoute
   '/chytect': typeof AuthenticatedChytectRoute
@@ -2370,6 +2397,7 @@ export interface FileRoutesByFullPath {
   '/skyvente/settings': typeof AuthenticatedSkyventeSettingsRoute
   '/studioproduit/$shootId': typeof AuthenticatedStudioproduitShootIdRoute
   '/studioproduit/dashboard': typeof AuthenticatedStudioproduitDashboardRoute
+  '/yxel/dashboard': typeof AuthenticatedYxelDashboardRoute
   '/api/google/callback': typeof ApiGoogleCallbackRoute
   '/api/public/google-chat': typeof ApiPublicGoogleChatRoute
   '/skydoc/doc/$id': typeof SkydocDocIdRoute
@@ -2415,6 +2443,7 @@ export interface FileRoutesByFullPath {
   '/skytalky/': typeof AuthenticatedSkytalkyIndexRoute
   '/skyvente/': typeof AuthenticatedSkyventeIndexRoute
   '/studioproduit/': typeof AuthenticatedStudioproduitIndexRoute
+  '/yxel/': typeof AuthenticatedYxelIndexRoute
   '/tep/planification/': typeof TepPlanificationIndexRoute
   '/tep/tableau/': typeof TepTableauIndexRoute
   '/memo/$id': typeof AuthenticatedMemotrackMemoIdRoute
@@ -2444,6 +2473,7 @@ export interface FileRoutesByFullPath {
   '/skyachat/documents/new': typeof AuthenticatedSkyachatDocumentsNewRoute
   '/skyvente/documents/$id': typeof AuthenticatedSkyventeDocumentsIdRoute
   '/skyvente/documents/new': typeof AuthenticatedSkyventeDocumentsNewRoute
+  '/yxel/design/$id': typeof AuthenticatedYxelDesignIdRoute
   '/api/public/agentwebsky-google/callback': typeof ApiPublicAgentwebskyGoogleCallbackRoute
   '/api/public/agentwebsky-hooks/agent': typeof ApiPublicAgentwebskyHooksAgentRoute
   '/api/public/cml-hooks/crawl-trends': typeof ApiPublicCmlHooksCrawlTrendsRoute
@@ -2659,6 +2689,7 @@ export interface FileRoutesByTo {
   '/skyvente/settings': typeof AuthenticatedSkyventeSettingsRoute
   '/studioproduit/$shootId': typeof AuthenticatedStudioproduitShootIdRoute
   '/studioproduit/dashboard': typeof AuthenticatedStudioproduitDashboardRoute
+  '/yxel/dashboard': typeof AuthenticatedYxelDashboardRoute
   '/api/google/callback': typeof ApiGoogleCallbackRoute
   '/api/public/google-chat': typeof ApiPublicGoogleChatRoute
   '/skydoc/doc/$id': typeof SkydocDocIdRoute
@@ -2704,6 +2735,7 @@ export interface FileRoutesByTo {
   '/skytalky': typeof AuthenticatedSkytalkyIndexRoute
   '/skyvente': typeof AuthenticatedSkyventeIndexRoute
   '/studioproduit': typeof AuthenticatedStudioproduitIndexRoute
+  '/yxel': typeof AuthenticatedYxelIndexRoute
   '/tep/planification': typeof TepPlanificationIndexRoute
   '/tep/tableau': typeof TepTableauIndexRoute
   '/memo/$id': typeof AuthenticatedMemotrackMemoIdRoute
@@ -2733,6 +2765,7 @@ export interface FileRoutesByTo {
   '/skyachat/documents/new': typeof AuthenticatedSkyachatDocumentsNewRoute
   '/skyvente/documents/$id': typeof AuthenticatedSkyventeDocumentsIdRoute
   '/skyvente/documents/new': typeof AuthenticatedSkyventeDocumentsNewRoute
+  '/yxel/design/$id': typeof AuthenticatedYxelDesignIdRoute
   '/api/public/agentwebsky-google/callback': typeof ApiPublicAgentwebskyGoogleCallbackRoute
   '/api/public/agentwebsky-hooks/agent': typeof ApiPublicAgentwebskyHooksAgentRoute
   '/api/public/cml-hooks/crawl-trends': typeof ApiPublicCmlHooksCrawlTrendsRoute
@@ -2803,6 +2836,7 @@ export interface FileRoutesById {
   '/_authenticated/skycomptable': typeof AuthenticatedSkycomptableRouteRouteWithChildren
   '/_authenticated/skytalky': typeof AuthenticatedSkytalkyRouteRouteWithChildren
   '/_authenticated/studioproduit': typeof AuthenticatedStudioproduitRouteRouteWithChildren
+  '/_authenticated/yxel': typeof AuthenticatedYxelRouteRouteWithChildren
   '/_authenticated/_memotrack': typeof AuthenticatedMemotrackRouteWithChildren
   '/_authenticated/angelo': typeof AuthenticatedAngeloRouteWithChildren
   '/_authenticated/apps': typeof AuthenticatedAppsRoute
@@ -2983,6 +3017,7 @@ export interface FileRoutesById {
   '/_authenticated/skyvente/settings': typeof AuthenticatedSkyventeSettingsRoute
   '/_authenticated/studioproduit/$shootId': typeof AuthenticatedStudioproduitShootIdRoute
   '/_authenticated/studioproduit/dashboard': typeof AuthenticatedStudioproduitDashboardRoute
+  '/_authenticated/yxel/dashboard': typeof AuthenticatedYxelDashboardRoute
   '/api/google/callback': typeof ApiGoogleCallbackRoute
   '/api/public/google-chat': typeof ApiPublicGoogleChatRoute
   '/skydoc/doc/$id': typeof SkydocDocIdRoute
@@ -3028,6 +3063,7 @@ export interface FileRoutesById {
   '/_authenticated/skytalky/': typeof AuthenticatedSkytalkyIndexRoute
   '/_authenticated/skyvente/': typeof AuthenticatedSkyventeIndexRoute
   '/_authenticated/studioproduit/': typeof AuthenticatedStudioproduitIndexRoute
+  '/_authenticated/yxel/': typeof AuthenticatedYxelIndexRoute
   '/tep/planification/': typeof TepPlanificationIndexRoute
   '/tep/tableau/': typeof TepTableauIndexRoute
   '/_authenticated/_memotrack/memo/$id': typeof AuthenticatedMemotrackMemoIdRoute
@@ -3057,6 +3093,7 @@ export interface FileRoutesById {
   '/_authenticated/skyachat/documents/new': typeof AuthenticatedSkyachatDocumentsNewRoute
   '/_authenticated/skyvente/documents/$id': typeof AuthenticatedSkyventeDocumentsIdRoute
   '/_authenticated/skyvente/documents/new': typeof AuthenticatedSkyventeDocumentsNewRoute
+  '/_authenticated/yxel/design/$id': typeof AuthenticatedYxelDesignIdRoute
   '/api/public/agentwebsky-google/callback': typeof ApiPublicAgentwebskyGoogleCallbackRoute
   '/api/public/agentwebsky-hooks/agent': typeof ApiPublicAgentwebskyHooksAgentRoute
   '/api/public/cml-hooks/crawl-trends': typeof ApiPublicCmlHooksCrawlTrendsRoute
@@ -3127,6 +3164,7 @@ export interface FileRouteTypes {
     | '/skycomptable'
     | '/skytalky'
     | '/studioproduit'
+    | '/yxel'
     | '/angelo'
     | '/apps'
     | '/chytect'
@@ -3305,6 +3343,7 @@ export interface FileRouteTypes {
     | '/skyvente/settings'
     | '/studioproduit/$shootId'
     | '/studioproduit/dashboard'
+    | '/yxel/dashboard'
     | '/api/google/callback'
     | '/api/public/google-chat'
     | '/skydoc/doc/$id'
@@ -3350,6 +3389,7 @@ export interface FileRouteTypes {
     | '/skytalky/'
     | '/skyvente/'
     | '/studioproduit/'
+    | '/yxel/'
     | '/tep/planification/'
     | '/tep/tableau/'
     | '/memo/$id'
@@ -3379,6 +3419,7 @@ export interface FileRouteTypes {
     | '/skyachat/documents/new'
     | '/skyvente/documents/$id'
     | '/skyvente/documents/new'
+    | '/yxel/design/$id'
     | '/api/public/agentwebsky-google/callback'
     | '/api/public/agentwebsky-hooks/agent'
     | '/api/public/cml-hooks/crawl-trends'
@@ -3594,6 +3635,7 @@ export interface FileRouteTypes {
     | '/skyvente/settings'
     | '/studioproduit/$shootId'
     | '/studioproduit/dashboard'
+    | '/yxel/dashboard'
     | '/api/google/callback'
     | '/api/public/google-chat'
     | '/skydoc/doc/$id'
@@ -3639,6 +3681,7 @@ export interface FileRouteTypes {
     | '/skytalky'
     | '/skyvente'
     | '/studioproduit'
+    | '/yxel'
     | '/tep/planification'
     | '/tep/tableau'
     | '/memo/$id'
@@ -3668,6 +3711,7 @@ export interface FileRouteTypes {
     | '/skyachat/documents/new'
     | '/skyvente/documents/$id'
     | '/skyvente/documents/new'
+    | '/yxel/design/$id'
     | '/api/public/agentwebsky-google/callback'
     | '/api/public/agentwebsky-hooks/agent'
     | '/api/public/cml-hooks/crawl-trends'
@@ -3737,6 +3781,7 @@ export interface FileRouteTypes {
     | '/_authenticated/skycomptable'
     | '/_authenticated/skytalky'
     | '/_authenticated/studioproduit'
+    | '/_authenticated/yxel'
     | '/_authenticated/_memotrack'
     | '/_authenticated/angelo'
     | '/_authenticated/apps'
@@ -3917,6 +3962,7 @@ export interface FileRouteTypes {
     | '/_authenticated/skyvente/settings'
     | '/_authenticated/studioproduit/$shootId'
     | '/_authenticated/studioproduit/dashboard'
+    | '/_authenticated/yxel/dashboard'
     | '/api/google/callback'
     | '/api/public/google-chat'
     | '/skydoc/doc/$id'
@@ -3962,6 +4008,7 @@ export interface FileRouteTypes {
     | '/_authenticated/skytalky/'
     | '/_authenticated/skyvente/'
     | '/_authenticated/studioproduit/'
+    | '/_authenticated/yxel/'
     | '/tep/planification/'
     | '/tep/tableau/'
     | '/_authenticated/_memotrack/memo/$id'
@@ -3991,6 +4038,7 @@ export interface FileRouteTypes {
     | '/_authenticated/skyachat/documents/new'
     | '/_authenticated/skyvente/documents/$id'
     | '/_authenticated/skyvente/documents/new'
+    | '/_authenticated/yxel/design/$id'
     | '/api/public/agentwebsky-google/callback'
     | '/api/public/agentwebsky-hooks/agent'
     | '/api/public/cml-hooks/crawl-trends'
@@ -4400,6 +4448,13 @@ declare module '@tanstack/react-router' {
       path: '/studioproduit'
       fullPath: '/studioproduit'
       preLoaderRoute: typeof AuthenticatedStudioproduitRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/yxel': {
+      id: '/_authenticated/yxel'
+      path: '/yxel'
+      fullPath: '/yxel'
+      preLoaderRoute: typeof AuthenticatedYxelRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/analyze': {
@@ -5802,6 +5857,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStudioproduitDashboardRouteImport
       parentRoute: typeof AuthenticatedStudioproduitRouteRoute
     }
+    '/_authenticated/yxel/': {
+      id: '/_authenticated/yxel/'
+      path: '/'
+      fullPath: '/yxel/'
+      preLoaderRoute: typeof AuthenticatedYxelIndexRouteImport
+      parentRoute: typeof AuthenticatedYxelRouteRoute
+    }
+    '/_authenticated/yxel/dashboard': {
+      id: '/_authenticated/yxel/dashboard'
+      path: '/dashboard'
+      fullPath: '/yxel/dashboard'
+      preLoaderRoute: typeof AuthenticatedYxelDashboardRouteImport
+      parentRoute: typeof AuthenticatedYxelRouteRoute
+    }
     '/api/google/callback': {
       id: '/api/google/callback'
       path: '/api/google/callback'
@@ -6158,6 +6227,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/skyvente/documents/new'
       preLoaderRoute: typeof AuthenticatedSkyventeDocumentsNewRouteImport
       parentRoute: typeof AuthenticatedSkyventeRoute
+    }
+    '/_authenticated/yxel/design/$id': {
+      id: '/_authenticated/yxel/design/$id'
+      path: '/design/$id'
+      fullPath: '/yxel/design/$id'
+      preLoaderRoute: typeof AuthenticatedYxelDesignIdRouteImport
+      parentRoute: typeof AuthenticatedYxelRouteRoute
     }
     '/api/public/agentwebsky-google/callback': {
       id: '/api/public/agentwebsky-google/callback'
@@ -6996,6 +7072,24 @@ const AuthenticatedStudioproduitRouteRouteWithChildren =
     AuthenticatedStudioproduitRouteRouteChildren,
   )
 
+interface AuthenticatedYxelRouteRouteChildren {
+  AuthenticatedYxelDashboardRoute: typeof AuthenticatedYxelDashboardRoute
+  AuthenticatedYxelIndexRoute: typeof AuthenticatedYxelIndexRoute
+  AuthenticatedYxelDesignIdRoute: typeof AuthenticatedYxelDesignIdRoute
+}
+
+const AuthenticatedYxelRouteRouteChildren: AuthenticatedYxelRouteRouteChildren =
+  {
+    AuthenticatedYxelDashboardRoute: AuthenticatedYxelDashboardRoute,
+    AuthenticatedYxelIndexRoute: AuthenticatedYxelIndexRoute,
+    AuthenticatedYxelDesignIdRoute: AuthenticatedYxelDesignIdRoute,
+  }
+
+const AuthenticatedYxelRouteRouteWithChildren =
+  AuthenticatedYxelRouteRoute._addFileChildren(
+    AuthenticatedYxelRouteRouteChildren,
+  )
+
 interface AuthenticatedMemotrackRouteChildren {
   AuthenticatedMemotrackMemotrackRoute: typeof AuthenticatedMemotrackMemotrackRoute
   AuthenticatedMemotrackMemoIdRoute: typeof AuthenticatedMemotrackMemoIdRoute
@@ -7178,6 +7272,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSkycomptableRouteRoute: typeof AuthenticatedSkycomptableRouteRouteWithChildren
   AuthenticatedSkytalkyRouteRoute: typeof AuthenticatedSkytalkyRouteRouteWithChildren
   AuthenticatedStudioproduitRouteRoute: typeof AuthenticatedStudioproduitRouteRouteWithChildren
+  AuthenticatedYxelRouteRoute: typeof AuthenticatedYxelRouteRouteWithChildren
   AuthenticatedMemotrackRoute: typeof AuthenticatedMemotrackRouteWithChildren
   AuthenticatedAngeloRoute: typeof AuthenticatedAngeloRouteWithChildren
   AuthenticatedAppsRoute: typeof AuthenticatedAppsRoute
@@ -7245,6 +7340,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSkytalkyRouteRoute: AuthenticatedSkytalkyRouteRouteWithChildren,
   AuthenticatedStudioproduitRouteRoute:
     AuthenticatedStudioproduitRouteRouteWithChildren,
+  AuthenticatedYxelRouteRoute: AuthenticatedYxelRouteRouteWithChildren,
   AuthenticatedMemotrackRoute: AuthenticatedMemotrackRouteWithChildren,
   AuthenticatedAngeloRoute: AuthenticatedAngeloRouteWithChildren,
   AuthenticatedAppsRoute: AuthenticatedAppsRoute,

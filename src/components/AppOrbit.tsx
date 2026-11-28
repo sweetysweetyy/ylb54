@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { Activity, Headphones, FileScan, Cloud, ListChecks, CalendarDays, FileText, Sheet, Mail, Home, Workflow, Users, Bot, ReceiptEuro, Mic, StickyNote, Briefcase, FolderKanban, NotebookPen, ShoppingCart, Calculator, Presentation, Linkedin, BriefcaseBusiness, Radar, QrCode, Building2, Sofa, GalleryHorizontal, Camera, Globe, LayoutTemplate, Target, Palette, MessageSquare, type LucideIcon } from "lucide-react";
+import { PenTool, Activity, Headphones, FileScan, Cloud, ListChecks, CalendarDays, FileText, Sheet, Mail, Home, Workflow, Users, Bot, ReceiptEuro, Mic, StickyNote, Briefcase, FolderKanban, NotebookPen, ShoppingCart, Calculator, Presentation, Linkedin, BriefcaseBusiness, Radar, QrCode, Building2, Sofa, GalleryHorizontal, Camera, Globe, LayoutTemplate, Target, Palette, MessageSquare, type LucideIcon } from "lucide-react";
 
 export type SkyApp = { id: string; name: string; desc: string; to: string; icon: LucideIcon; color: string };
 
@@ -48,6 +48,7 @@ export const SKY_APPS: SkyApp[] = [
   { id: "feeloo", name: "FEELOO", desc: "Cockpit RH IA", to: "/feeloo", icon: Users, color: "#FE017C" },
   { id: "agentwebsky", name: "AGENT WEB IA", desc: "Agent IA de navigation web autonome", to: "/agentwebsky/dashboard", icon: Globe, color: "#a3e635" },
   { id: "dnamuse", name: "DNA MUSE", desc: "Studio d'identité de marque IA", to: "/dnamuse/dashboard", icon: Palette, color: "#06b6d4" },
+  { id: "yxel", name: "YXEL", desc: "Studio graphique IA", to: "/yxel/dashboard", icon: PenTool, color: "#8b5cf6" },
   { id: "skytalky", name: "SKYTALKY", desc: "Messagerie d'équipe bento cristal", to: "/skytalky/dashboard", icon: MessageSquare, color: "#3b82f6" },
 ];
 

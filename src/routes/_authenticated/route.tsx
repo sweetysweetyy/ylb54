@@ -5,4 +5,4 @@ import { supabase } from '@/integrations/supabase/client';
 export const Route=createFileRoute('/_authenticated')({ssr:false,beforeLoad:async()=>{const {data}=await supabase.auth.getSession();const user=data.session?.user;if(!user)throw redirect({to:'/auth'});return {user};},component:Layout});
 // Only Laboratory pages get .lab-theme; every other app renders with its own theme class.
 const LAB=['/dashboard','/settings','/ideas','/history','/apps'];
-function Layout(){const {pathname}=useLocation();if(pathname.startsWith('/agentwebsky')||!LAB.some(p=>pathname===p||pathname.startsWith(p+'/')))return <><Outlet/><VoiceOrb/></>;return <div className="lab-theme min-h-screen"><Outlet/><VoiceOrb/></div>;}
+function Layout(){const {pathname}=useLocation();if(pathname.startsWith('/agentwebsky')||pathname.startsWith('/yxel')||!LAB.some(p=>pathname===p||pathname.startsWith(p+'/')))return <><Outlet/><VoiceOrb/></>;return <div className="lab-theme min-h-screen"><Outlet/><VoiceOrb/></div>;}

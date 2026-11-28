@@ -106,6 +106,10 @@ export const moreActions: Record<string, Record<string, Action>> = {
     lire_taches: list("tâches Agent Web IA", "aws_tasks", "id,command,goal,status,result,last_url,step_count,created_at,updated_at", "/agentwebsky/dashboard"),
   },
   dnamuse: { lire_marques: list("marques DNA Muse", "dna_brands", "id,name,brief,created_at,updated_at", "/dnamuse/dashboard") },
+  yxel: {
+    lire_designs: list("designs Yxel", "yx_designs", "id,name,format_label,width,height,created_at,updated_at", "/yxel/dashboard"),
+    creer_design: create("un design Yxel vierge", "yx_designs", z.object({ name: s, width: z.number().int().min(16).max(10000), height: z.number().int().min(16).max(10000), format_label: o() }), "/yxel/dashboard"),
+  },
   skytalky: {
     /* skt_channels has no user_id: membership is enforced by RLS on the user-scoped client. */
     lire_canaux: {

@@ -42,6 +42,7 @@ export const AI_APPS = [
   { key: "bizcontacts", name: "Biz Contacts", hint: "Lecture de cartes de visite photographiées" },
   { key: "agentwebsky", name: "Agent Web IA", hint: "Planification et pilotage de navigateur web autonome" },
   { key: "dnamuse", name: "DNA Muse", hint: "Génération et affinage d'identité visuelle de marque" },
+  { key: "yxel", name: "Yxel", hint: "Studio graphique IA : mise en page et textes des visuels" },
 ] as const;
 
 export type AiAppKey = (typeof AI_APPS)[number]["key"];
@@ -82,6 +83,7 @@ export const RECOMMENDED: Record<AiAppKey, string> = {
   bizcontacts: "openai/gpt-6-astra",
   agentwebsky: "openai/gpt-6-astra",
   dnamuse: "openai/gpt-5.6-luna",
+  yxel: "openai/gpt-6-astra",
 };
 
 export function isCentralModel(id: unknown): id is string {
